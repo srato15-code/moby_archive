@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <title>إضافة موظف جديد</title>
+</head>
+
+<body class="bg-light p-5">
+    <div class="container card shadow p-4" style="max-width: 900px;">
+        <h3 class="text-center mb-4">نموذج بيانات الموظف الجديد</h3>
+        <form action="/add_employee" method="POST" enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">الاسم الكامل</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">الرقم القومي (14 رقم)</label>
+                    <input type="text" name="national_id" class="form-control" maxlength="14" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">رقم الموبايل</label>
+                    <input type="text" name="phone" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">سنة التعيين</label>
+                    <input type="number" name="hiring_year" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">الراتب الأساسي</label>
+                    <input type="number" step="0.1" name="basic_salary" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">حالة الجيش</label>
+                    <select name="military_status" class="form-select">
+                        <option value="إعفاء">إعفاء</option>
+                        <option value="مؤقت">مؤقت</option>
+                        <option value="أدى الخدمة">أدى الخدمة</option>
+                    </select>
+                </div>
+                <hr>
+                <h5>المرفقات والمستندات</h5>
+                <div class="col-md-6"><label>الصورة الشخصية</label><input type="file" name="photo" class="form-control"></div>
+                <div class="col-md-6"><label>شهادة الميلاد</label><input type="file" name="birth_cert" class="form-control"></div>
+                <div class="col-md-6"><label>شهادة الجيش</label><input type="file" name="mil_cert" class="form-control"></div>
+                <div class="col-md-6"><label>شهادة التخرج</label><input type="file" name="grad_cert" class="form-control"></div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success w-100 py-2">حفظ وتخزين البيانات</button>
+                <a href="/" class="btn btn-link w-100 text-secondary mt-2">إلغاء والعودة</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

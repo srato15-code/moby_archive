@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>كشف الرواتب والجزاءات</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .payroll-container {
+            margin-top: 50px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        /* تنسيق خانة إدخال الراتب */
+        
+        .salary-input {
+            max-width: 130px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 5px 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .salary-input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+            outline: none;
+            background-color: #fff;
+        }
+        /* تنسيق زرار الحفظ */
+        
+        .btn-save {
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            margin-right: 10px;
+            background-color: #27ae60;
+            border: none;
+            color: white;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        
+        .btn-save:hover {
+            transform: scale(1.05);
+            background-color: #219150;
+        }
+        /* إعدادات الطباعة (Ctrl + P) */
+        
+        @media print {
+            body {
+                background-color: white !important;
+                padding: 0 !important;
+            }
+            .payroll-container {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            .no-print,
+            .btn-save {
+                display: none !important;
+            }
+            /* تحويل الـ Input لنص عادي عند الطباعة */
+            .salary-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                font-size: 1.1rem;
+                color: #000 !important;
+                box-shadow: none !important;
+                width: auto !important;
+                appearance: none;
+                -webkit-appearance: none;
+            }
+            table {
+                width: 100% !important;
+                border: 1px solid #000 !important;
+            }
+            th {
+                background-color: #eee !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="p-4">
+    <div class="container payroll-container">
+        <h2 class="text-center mb-4 fw-bold text-dark">كشف مسيرات الرواتب والجزاءات</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>اسم الموظف</th>
+                        <th>الراتب الأساسي</th>
+                        <th>إجمالي الخصومات</th>
+                        <th>صافي المستحق</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in payroll %}
+                    <tr>
+                        <td class="fw-bold">{{ p.name }}</td>
+                        <td>
+                            <form action="/update_salary" method="POST" class="d-flex justify-content-center align-items-center">
+                                <input type="hidden" name="emp_name" value="{{ p.name }}">
+                                <input type="number" name="new_salary" value="{{ p.basic }}" step="0.01" class="form-control salary-input">
+                                <button type="submit" class="btn btn-save no-print">حفظ</button>
+                            </form>
+                        </td>
+                        <td class="text-danger fw-bold">{{ "{:,.2f}".format(p.deductions) }} ج.م</td>
+                        <td class="fw-bold text-success" style="font-size: 1.1rem;">
+                            {{ "{:,.2f}".format(p.net) }} ج.م
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-4 no-print">
+            <button onclick="window.print()" class="btn btn-primary btn-lg px-5 shadow-sm me-3">
+                طباعة الكشف (Ctrl + P)
+            </button>
+            <a href="/" class="btn btn-outline-secondary btn-lg px-5">رجوع للرئيسية</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

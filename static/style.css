@@ -1,0 +1,202 @@
+/* --- الألوان الأساسية للمشروع --- */
+
+:root {
+    --primary-color: #2c3e50;
+    /* كحلي غامق رسمي */
+    --secondary-color: #34495e;
+    /* رمادي أزرق */
+    --accent-color: #3498db;
+    /* أزرق فاتح للأزرار */
+    --success-color: #27ae60;
+    /* أخضر هادئ */
+    --danger-color: #e74c3c;
+    /* أحمر للتحقيقات */
+    --bg-light: #f4f7f6;
+    /* خلفية مريحة */
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/* --- الهيدر والـ Navbar --- */
+
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    border-bottom: 3px solid var(--accent-color);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+
+/* --- الكروت (Cards) --- */
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* --- الجداول (Tables) --- */
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+.table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.table th {
+    font-weight: 500;
+    padding: 15px;
+    border: none;
+}
+
+.table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+
+/* --- الأزرار (Buttons) --- */
+
+.btn {
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border: none;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border: none;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border: none;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- فورم البحث --- */
+
+.search-section input {
+    border-radius: 10px 0 0 10px;
+    border: 2px solid #eee;
+    padding: 12px;
+}
+
+.search-section button {
+    border-radius: 0 10px 10px 0;
+}
+
+
+/* --- تعديلات الـ Payroll (المرتبات القابلة للتعديل) --- */
+
+.salary-input {
+    max-width: 130px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.salary-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    outline: none;
+}
+
+.btn-save {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    margin-right: 8px;
+    background-color: var(--success-color);
+    border: none;
+    color: white;
+}
+
+
+/* --- استايل الطباعة المحسن (Ctrl + P) --- */
+
+@media print {
+    .no-print,
+    .btn-save {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    .table thead {
+        background-color: #eee !important;
+        color: black !important;
+    }
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    /* تحويل الـ Input لنص عادي عند الطباعة */
+    .salary-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-size: 1rem;
+        color: #000 !important;
+        box-shadow: none !important;
+        width: auto !important;
+        appearance: none;
+    }
+}
+
+
+/* --- الأرشيف الإلكتروني --- */
+
+.file-card {
+    border: 2px dashed #ddd;
+    background: #fff;
+    cursor: pointer;
+}
+
+.file-card:hover {
+    border-color: var(--accent-color);
+    background: #f0f8ff;
+}
